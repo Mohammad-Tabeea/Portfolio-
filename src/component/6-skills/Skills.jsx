@@ -2,11 +2,36 @@ import './skills.css';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const skillGroups = [
-    { number: "01", title: "Backend Engineering", skills: ["PHP", "Laravel", "Eloquent ORM", "Laravel Queues & Jobs", "Events & Listeners", "Laravel Notifications", "Laravel Sanctum", "Laravel Scheduler"] },
-    { number: "02", title: "Data & Storage", skills: ["MySQL", "Redis", "Database Transactions", "Database Indexing"] },
-    { number: "03", title: "APIs & Integrations", skills: ["REST APIs", "Firebase Cloud Messaging", "Postman"] },
-    { number: "04", title: "Frontend", skills: ["React.js", "JavaScript"] },
-    { number: "05", title: "Tools & Workflow", skills: ["Git", "GitHub", "Branch-Based Workflow"] },
+    {
+        number: "01",
+        title: "Backend Development",
+        skills: ["PHP", "Laravel", "RESTful APIs", "JWT / Sanctum", "Eloquent ORM", "Layered Architecture", "DTOs", "Service-Repository Pattern", "Laravel Queues & Jobs", "Events & Listeners", "Laravel Notifications", "Laravel Scheduler"],
+    },
+    {
+        number: "02",
+        title: "Frontend Development",
+        skills: ["React.js", "JavaScript (ES6+)", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS"],
+    },
+    {
+        number: "03",
+        title: "Databases & Architecture",
+        skills: ["MySQL", "SQL Server", "Redis", "Relational Database Design", "Database Schemas", "Database Transactions", "Database Indexing", "Query Optimization", "Load Balancing", "Multi-Tenant Architectures", "High-Concurrency Systems", "Recommendation Engines"],
+    },
+    {
+        number: "04",
+        title: "APIs, Cloud & Messaging",
+        skills: ["REST Integration", "Firebase Cloud Messaging (FCM)", "Real-time Notifications", "Third-Party Integrations", "Payment / Notification Systems"],
+    },
+    {
+        number: "05",
+        title: "Software Engineering",
+        skills: ["Object-Oriented Programming (OOP)", "Clean Code", "Agile / Scrum", "Software Documentation", "Role-Based Access Control (RBAC)", "User Authentication"],
+    },
+    {
+        number: "06",
+        title: "Tools & Workflow",
+        skills: ["Git", "GitHub", "Postman", "Branch-Based Workflow", "Code Reviews", "Debugging"],
+    },
 ];
 
 const Skills = () => {
@@ -16,7 +41,7 @@ const Skills = () => {
             <div className="section-head">
                 <p className="eyebrow">03 / Technical Toolkit</p>
                 <h2 className="section-title">Engineering <span className="title-period">Stack.</span></h2>
-                <p className="section-intro">Technologies and practices I use to build, integrate, and maintain backend applications.</p>
+                <p className="section-intro">Technologies, architectural concepts, and engineering practices across the applications I build and maintain.</p>
             </div>
             <div className="skills-grid">
                 {skillGroups.map((group, index) => (
