@@ -1,35 +1,36 @@
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.1rem;
+.skills.dark-section {
+    position: relative;
+    overflow: hidden;
+    margin: 0 calc(var(--container-padding) * -1);
+    padding: clamp(4rem, 8vw, 7rem) var(--container-padding);
+    background: var(--charcoal);
+    color: var(--ivory);
 }
-
+.skills .section-title { color: var(--ivory); }
+.skills .eyebrow { color: var(--olive); }
+.skills .section-intro { max-width: 36rem; margin-top: 1rem; color: rgba(241,240,233,.62); line-height: 1.7; }
+.skills .title-period { color: var(--olive); }
+.skills-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin-top: 3rem; background: rgba(241,240,233,.16); border: 1px solid rgba(241,240,233,.16); }
 .skill-group {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.3rem 1.4rem;
-    transition: 0.25s;
+    position: relative;
+    grid-column: span 2;
+    min-height: 190px;
+    padding: 1.5rem;
+    background: var(--charcoal);
+    transition: background .3s ease;
 }
-
-.skill-group:hover {
-    border-color: var(--cyan);
-    transform: translateY(-3px);
+.skill-group:nth-child(4), .skill-group:nth-child(5) { grid-column: span 3; }
+.skill-group:hover { background: #29312b; }
+.skill-number { display: block; margin-bottom: 1.35rem; color: var(--olive); font-size: .68rem; letter-spacing: .16em; }
+.skill-group h3 { margin-bottom: 1.1rem; color: var(--ivory); font-size: 1.02rem; font-weight: 500; }
+.skill-group ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.skill-group li { padding: .38rem .62rem; border: 1px solid rgba(241,240,233,.17); color: rgba(241,240,233,.72); font-size: .78rem; }
+.skills .section-coordinate { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(241,240,233,.16); color: rgba(241,240,233,.38); font-size: .62rem; letter-spacing: .16em; text-align: right; }
+@media (max-width: 760px) {
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skill-group, .skill-group:nth-child(4), .skill-group:nth-child(5) { grid-column: span 1; }
 }
-
-.skill-group h3 {
-    color: var(--title);
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-}
-
-.skill-group ul {
-    gap: 0.55rem;
-    flex-wrap: wrap;
-}
-
-.skill-group .chip {
-    background: var(--surface-2);
-    color: var(--title);
+@media (max-width: 480px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .skill-group { min-height: auto; }
 }
