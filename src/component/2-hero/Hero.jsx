@@ -1,7 +1,7 @@
 import './hero.css';
 import { motion } from 'framer-motion';
 
-const techChips = ["PHP", "Laravel", "REST APIs", "MySQL", "Redis", "React.js"];
+const techChips = ["PHP", "Laravel", "REST APIs", "MySQL", "Redis", "System Design"];
 
 const Hero = () => {
     return (
@@ -13,15 +13,16 @@ const Hero = () => {
                     transition={{ duration: 0.6 }}>
                     <span className="availability-badge">
                         <span className="availability-dot" aria-hidden="true"></span>
-                        Open to remote roles
+                        Open to remote opportunities
                     </span>
                     <h1 className="title">
-                        Backend Developer — <span className="title-accent">PHP &amp; Laravel</span>
+                        Backend Software Engineer
                     </h1>
                     <p className="sub-title">
                         I&apos;m Mohammad Tabeea, a backend-focused software engineer with 4+ years
-                        building REST APIs and scalable web systems with Laravel, MySQL and Redis.
-                        Based in Damascus, open to remote roles and contract projects.
+                        of experience building reliable backend systems, scalable REST APIs, and
+                        data-driven applications using PHP, Laravel, MySQL, and Redis.
+                        Based in Damascus, Syria — open to remote opportunities.
                     </p>
                     <div className="hero-actions flex">
                         <a className="btn btn-primary" href="#projects">
@@ -37,7 +38,7 @@ const Hero = () => {
                         ))}
                     </ul>
                     <div className="all-icons flex">
-                        <a className="icon icon-linkedin-square" aria-label="Mohammad Tabeea on LinkedIn" href="https://www.linkedin.com/in/mohammad-tabeea"></a>
+                        <a className="icon icon-linkedin-square" aria-label="Mohammad Tabeea on LinkedIn" href="https://www.linkedin.com/in/mohammad-tabeea-0390801a0/"></a>
                         <a className="icon icon-github" aria-label="Mohammad Tabeea on GitHub" href="https://github.com/Mohammad-Tabeea"></a>
                         <a className="icon icon-instagram" aria-label="Mohammad Tabeea on Instagram" href="https://www.instagram.com/mohammadtabeea"></a>
                     </div>
