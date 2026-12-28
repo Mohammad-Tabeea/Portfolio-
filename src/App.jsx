@@ -27,12 +27,11 @@ function App() {
       <Contact />
       <Footer />
       <a
-        className="back-to-top"
+        className="scroll2Top icon-keyboard_arrow_up"
         style={{ opacity: showScroll ? 1 : 0, pointerEvents: showScroll ? "auto" : "none" }}
         href="#up"
-        aria-label="Back to top">
-        <span className="icon-keyboard_arrow_up" aria-hidden="true" />
-      </a>
+        aria-label="Back to top"
+      />
     </div>
   );
 }
