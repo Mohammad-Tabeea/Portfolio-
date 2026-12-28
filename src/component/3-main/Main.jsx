@@ -15,7 +15,7 @@ const projects = [
     {
         title: "Multi-Tenant Task Management System",
         categories: ["laravel", "saas"],
-        description: "A task management system built for multiple tenants, with isolated data and role-based access per workspace.",
+        description: "Designed and built a multi-tenant task management system on a shared MySQL database. The application resolves each employee’s company UUID from their authenticated company relationship and applies it to controller-level queries for tenant isolation, with additional user-level data scoping. Used Eloquent ORM and Query Builder, database transactions, and individual and composite indexes.",
         stack: "Laravel · MySQL · REST APIs",
         link: null,
     },
