@@ -1,146 +1,83 @@
 header.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.9rem 0;
-    background: var(--bgHeader);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    /* stretch the bar across the container padding */
-    width: calc(100% + var(--container-padding) + var(--container-padding));
+    position: sticky; top: 0; z-index: 30;
+    justify-content: space-between; gap: 1.5rem;
+    width: calc(100% + var(--container-padding) * 2);
     margin-left: calc(var(--container-padding) * -1);
-    padding-left: var(--container-padding);
-    padding-right: var(--container-padding);
+    padding: 1.1rem var(--container-padding);
+    background: rgba(241, 240, 233, 0.88);
+    border-bottom: 1px solid transparent;
+    transition: padding 0.35s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
-
+header.site-header.is-scrolled {
+    padding-top: 0.65rem; padding-bottom: 0.65rem;
+    background: rgba(241, 240, 233, 0.96);
+    border-bottom-color: var(--border);
+    box-shadow: 0 12px 32px rgba(32, 37, 34, 0.06);
+    backdrop-filter: blur(16px);
+}
 header .brand {
-    gap: 0.6rem;
-    color: var(--title);
-    font-weight: 900;
-    font-size: 1.15rem;
-    letter-spacing: 0.06em;
+    gap: 0.65rem; color: var(--title); font-size: 0.92rem;
+    font-weight: 700; letter-spacing: 0.17em; flex-shrink: 0;
 }
-
-header .brand img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
+header .brand img { width: 42px; height: 42px; object-fit: contain; display: block; }
+header.site-header nav ul.flex { gap: clamp(0.9rem, 2vw, 1.8rem); }
+header.site-header nav a {
+    display: inline-flex; align-items: center; gap: 0.42rem;
+    color: var(--subtitle); font-size: 0.82rem; font-weight: 600;
+    transition: color 0.25s ease;
 }
-
-header.site-header nav ul.flex {
-    gap: 1.6rem;
+header.site-header nav a .nav-index {
+    color: var(--olive); font-size: 0.62rem; letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
 }
-
-header ul li a {
-    color: var(--subtitle);
-    font-size: 0.95rem;
-    font-weight: 500;
-    padding-bottom: 0.25rem;
-    border-bottom: 2px solid transparent;
+header.site-header nav a:hover { color: var(--title); }
+header .header-actions { gap: 0.8rem; }
+.header-availability {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    color: var(--title); font-size: 0.76rem; font-weight: 600; white-space: nowrap;
 }
-
-header ul li a:hover {
-    color: var(--cyan);
-    border-bottom-color: var(--cyan);
+.header-availability .availability-dot {
+    width: 7px; height: 7px; box-shadow: none;
 }
-
-header .header-actions {
-    gap: 0.6rem;
-}
-
 header button.menu {
-    display: none;
+    display: none; width: 2.65rem; height: 2.65rem;
+    align-items: center; justify-content: center;
+    border: 1px solid var(--border); color: var(--title); font-size: 1.05rem;
+    transition: background 0.25s ease, border-color 0.25s ease;
 }
-
-header .icon-menu,
-header button.mood {
-    background-color: var(--surface);
-    height: 2.4rem;
-    width: 2.4rem;
-    justify-content: center;
-    text-align: center;
-    border-radius: 50%;
-    color: var(--subtitle);
-    border: 1px solid var(--border);
-    font-size: 1.1rem;
-    transition: 0.2s;
+header button.menu:hover { background: var(--olive-soft); border-color: var(--olive); }
+.mobile-menu {
+    position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end;
+    background: rgba(24, 29, 26, 0.52); backdrop-filter: blur(8px);
+    animation: overlay-in 0.25s ease both;
 }
-
-header .icon-menu:hover,
-header button.mood:hover {
-    color: var(--cyan);
-    border-color: var(--cyan);
+.mobile-menu-panel {
+    width: min(420px, 88vw); min-height: 100%;
+    padding: 2rem clamp(1.4rem, 5vw, 2.4rem);
+    background: var(--ivory);
+    animation: panel-in 0.42s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
-
-header .icon-sun {
-    color: var(--cyan);
+.mobile-menu-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 2rem; border-bottom: 1px solid var(--border);
+    color: var(--subtitle); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
 }
-
-/* Mobile menu overlay */
-header .fixed {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background-color: rgba(4, 16, 31, 0.72);
-    backdrop-filter: blur(8px);
+.mobile-menu-top button { color: var(--title); font-size: 1.2rem; }
+.mobile-menu-panel ul { padding-top: 1.4rem; }
+.mobile-menu-panel li { border-bottom: 1px solid var(--border); }
+.mobile-menu-panel li a {
+    display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0;
+    color: var(--title); font-size: 1.35rem; font-weight: 600;
 }
-
-@keyframes menu-in {
-    from { scale: 0.92; opacity: 0; }
-    to { scale: 1; opacity: 1; }
+.mobile-menu-panel li a span { color: var(--olive); font-size: 0.7rem; font-weight: 600; }
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes panel-in { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: translateX(0); } }
+@media (max-width: 920px) {
+    header.site-header nav { display: none; }
+    header button.menu { display: flex; }
 }
-
-header .fixed ul.modal {
-    animation: menu-in 0.3s 1;
-    width: min(420px, 86%);
-    margin: 4.5rem auto 0;
-    border-radius: 1rem;
-    padding: 1rem 1.6rem 1.4rem;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-}
-
-header .fixed ul.modal li {
-    border-bottom: 1px solid var(--border);
-    padding: 0.85rem 0;
-}
-
-header .fixed ul.modal li:last-child {
-    border: none;
-}
-
-header .fixed ul.modal li:first-child {
-    text-align: right;
-    border: none;
-    padding: 0.2rem 0 0.4rem;
-}
-
-header .fixed ul.modal li a {
-    color: var(--title);
-    font-size: 1.05rem;
-    font-weight: 500;
-}
-
-header .icon-close {
-    font-size: 1.3rem;
-    color: var(--subtitle);
-    transition: 0.3s;
-}
-
-header .icon-close:hover {
-    color: var(--cyan);
-    rotate: 90deg;
-}
-
-@media (max-width: 860px) {
-    header.site-header nav {
-        display: none;
-    }
-
-    header button.menu {
-        display: flex;
-    }
+@media (max-width: 480px) {
+    header .brand img { width: 38px; height: 38px; }
+    header .header-availability span:last-child { display: none; }
 }
