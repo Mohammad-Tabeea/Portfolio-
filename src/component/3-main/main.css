@@ -9,10 +9,7 @@
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .project-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); background: rgba(255,255,255,.18); }
 .project-featured { grid-column: span 1; }
-.project-art {
-    position: relative; display: flex; align-items: center; justify-content: center;
-    min-height: 190px; overflow: hidden; background: #e6e5dc; border-bottom: 1px solid var(--border);
-}
+.project-art { position: relative; display: flex; align-items: center; justify-content: center; min-height: 150px; overflow: hidden; background: #e6e5dc; border-bottom: 1px solid var(--border); }
 .project-featured .project-art { min-height: 250px; }
 .project-art::before, .project-art::after { content: ""; position: absolute; border: 1px solid rgba(32,37,34,.16); transform: rotate(-24deg); }
 .project-art::before { width: 75%; height: 140%; }
@@ -24,6 +21,7 @@
 .diagram-lines b { position: relative; width: 32px; height: 1px; align-self: center; background: #929b78; }
 .diagram-lines b::after { content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-top: 1px solid #929b78; border-right: 1px solid #929b78; transform: rotate(45deg); }
 .project-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+.project-featured .project-content { padding: 1.7rem; }
 .project-meta { display: flex; width: 100%; justify-content: space-between; gap: .6rem; color: #788361; font-size: .6rem; letter-spacing: .12em; }
 .project-content h3 { margin: 1.15rem 0 .75rem; color: var(--charcoal); font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 600; line-height: 1.25; letter-spacing: -.035em; }
 .project-content p { color: var(--subtitle); font-size: .92rem; line-height: 1.75; }
