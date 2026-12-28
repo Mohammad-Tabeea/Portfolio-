@@ -1,4 +1,5 @@
 import './experience.css';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const entries = [
     {
@@ -22,28 +23,39 @@ const entries = [
 ];
 
 const Experience = () => {
+    const reduceMotion = useReducedMotion();
     return (
-        <section id="experience" className="experience">
+        <section id="experience" className="experience dark-section">
             <div className="section-head">
-                <p className="eyebrow">Career Path</p>
-                <h2 className="section-title">Experience</h2>
+                <p className="eyebrow">01 / Career Path</p>
+                <h2 className="section-title">Experience<span className="title-period">.</span></h2>
+                <p className="section-intro">The roles, teams, and systems behind my engineering experience.</p>
             </div>
             <ol className="timeline">
-                {entries.map((entry) => (
-                    <li key={entry.role} className="timeline-item">
-                        <span className="timeline-dot" aria-hidden="true"></span>
+                {entries.map((entry, index) => (
+                    <motion.li
+                        key={entry.role}
+                        className="timeline-item"
+                        initial={{ opacity: 0, y: reduceMotion ? 0 : 28 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.65, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                        <span className="timeline-index">0{index + 1}</span>
+                        <span className="timeline-dot" aria-hidden="true" />
                         <div className="timeline-body">
-                            <div className="timeline-top flex">
+                            <div className="timeline-top">
                                 <h3>{entry.role}</h3>
-                                <span className="chip timeline-period">{entry.period}</span>
+                                <span className="timeline-period">{entry.period}</span>
                             </div>
                             <p className="timeline-place">{entry.place}</p>
                             <p className="timeline-description">{entry.description}</p>
                         </div>
-                    </li>
+                    </motion.li>
                 ))}
             </ol>
+            <div className="section-coordinate">CAREER RECORD / MT-01</div>
         </section>
     );
-}
+};
 export default Experience;
