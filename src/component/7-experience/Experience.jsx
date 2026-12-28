@@ -3,22 +3,22 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const entries = [
     {
-        role: "Freelance Backend Developer",
-        place: "Remote · Damascus, Syria",
+        role: "Web Developer — Freelance / Self-Employed",
+        place: "Damascus, Syria",
         period: "Sep 2024 — Present",
-        description: "Building backend systems and REST APIs with PHP and Laravel for contract projects, and open to remote Backend Developer roles.",
+        description: "Designed and delivered custom full-stack web applications for small business clients using Laravel and React.js. Implemented clean software architectures with the Service-Repository Pattern and DTOs to maximize maintainability and scalability. Developed scalable RESTful APIs and integrated third-party services and payment / notification systems. Optimized database queries and system components to improve response times and application speed.",
     },
     {
-        role: "Laravel Backend Developer — Brain Click Web Design L.L.C.",
+        role: "Laravel Backend Developer — Brain Click Ads",
         place: "Remote · Dubai, UAE",
         period: "Jan 2022 — Aug 2024",
-        description: "Worked on backend development across multiple client projects, implementing new features and modules while maintaining and improving existing systems. Built and maintained RESTful APIs for web and mobile applications using PHP and Laravel. Used MySQL and Redis, Laravel Queues and Jobs, Events and Listeners, Notifications, Firebase Cloud Messaging, Sanctum, and Scheduler for recurring tasks and database backups. Tested APIs with Postman and collaborated through Git and GitHub using a separate branch for each task.",
+        description: "Engineered and maintained high-concurrency web applications using the Laravel framework. Collaborated with cross-functional UI/UX and marketing teams to implement backend features aligned with business requirements. Structured Role-Based Access Control (RBAC), database schemas, and robust user authentication workflows. Built and maintained RESTful APIs for web and mobile applications; worked with MySQL and Redis, Laravel Queues and Jobs, Events and Listeners, Notifications, Firebase Cloud Messaging (FCM), Sanctum, and Scheduler for recurring tasks and database backups. Conducted code reviews, fixed critical application bugs, improved database performance, tested APIs with Postman, and collaborated through Git and GitHub using a separate branch for each task.",
     },
     {
-        role: "Information Engineering — Damascus University",
-        place: "Computer Software Engineering",
-        period: "Education",
-        description: "Graduated from the Faculty of Information Engineering, Damascus University.",
+        role: "B.Sc. in Information Engineering — Damascus University",
+        place: "Software Engineering Department · Damascus, Syria",
+        period: "Graduated · August 2026",
+        description: "Bachelor of Science in Information Engineering, with a focus on Computer Software Engineering.",
     },
 ];
 
