@@ -8,10 +8,10 @@ const entries = [
         description: "Building backend systems and REST APIs with PHP and Laravel for contract projects, and open to remote Backend Developer roles.",
     },
     {
-        role: "Laravel Backend Developer — Brain Click Ads",
-        place: "Remote",
+        role: "Laravel Backend Developer — Brain Click Web Design L.L.C.",
+        place: "Remote · Dubai, UAE",
         period: "Jan 2022 — Aug 2024",
-        description: "Developed and maintained Laravel backend services and REST APIs as part of a remote team.",
+        description: "Worked on backend development across multiple client projects, implementing new features and modules while maintaining and improving existing systems. Built and maintained RESTful APIs for web and mobile applications using PHP and Laravel. Used MySQL and Redis, Laravel Queues and Jobs, Events and Listeners, Notifications, Firebase Cloud Messaging, Sanctum, and Scheduler for recurring tasks and database backups. Tested APIs with Postman and collaborated through Git and GitHub using a separate branch for each task.",
     },
     {
         role: "Information Engineering — Damascus University",
