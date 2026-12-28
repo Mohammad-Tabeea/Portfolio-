@@ -1,7 +1,7 @@
 import './hero.css';
 import { motion, useReducedMotion } from 'framer-motion';
 
-const techChips = ["PHP", "Laravel", "REST APIs", "MySQL", "Redis", "System Design"];
+const techChips = ["PHP", "Laravel", "React.js", "RESTful APIs", "MySQL", "Redis"];
 
 const Hero = () => {
     const reduceMotion = useReducedMotion();
@@ -33,10 +33,12 @@ const Hero = () => {
                             <h2>Backend Software Engineer</h2>
                         </div>
                         <p className="sub-title">
-                            I&apos;m a backend-focused software engineer with 4+ years of experience
-                            building reliable backend systems, scalable REST APIs, and data-driven
-                            applications using PHP, Laravel, MySQL, and Redis. Based in Damascus,
-                            Syria — open to remote opportunities.
+                            I&apos;m a results-driven Software Engineer and backend-focused Full-Stack Developer
+                            with 4+ years of experience specializing in Laravel and React. I design scalable
+                            RESTful APIs, multi-tenant architectures, dynamic recommendation algorithms, and
+                            high-concurrency systems, backed by Object-Oriented Programming (OOP), layered
+                            design patterns, and clean code principles. Based in Damascus, Syria — open to
+                            remote opportunities.
                         </p>
                         <div className="hero-actions flex">
                             <a className="btn btn-primary" href="#projects">Explore selected work <span className="icon-arrow_forward" aria-hidden="true" /></a>
