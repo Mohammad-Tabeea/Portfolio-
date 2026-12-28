@@ -1,147 +1,134 @@
-/* =============
-table of contents
-==============================
-1. left section
-2. right section  ==> animation
-3. Modal -- pop up
-4.Responsive Design (media Query)
-*/
-main.flex {
-    gap: 2.64rem;
-    align-items: start;
-}
-
-
-
-/* 1.left-section ==>Buttons  */
-
-
-main section.left-section.flex {
-    flex-direction: column;
-    gap: 10px;
-}
-
-main section.left-section.flex button {
-    background-color: rgba(36, 37, 46, 1);
-    width: 11rem;
-    padding: 0.75rem 0;
-    text-align: center;
-    font-size: 1.05rem;
-    text-transform: capitalize;
-    opacity: 0.5;
-    border-radius: 5px;
-    transition: 0.3s;
-}
-
-main section.left-section.flex button:hover {
-    opacity: 1;
-}
-
-main section.left-section.flex button.active {
-    opacity: 1;
-    font-weight: bold;
-    padding: 0.8rem 0;
-    letter-spacing: 0.6px;
-    border: 1px solid var(--blue);
-}
-.light main section.left-section.flex button.active{
-    border: 1px solid #000;
-
-}
-
-
-/* 2.rigth-section ==>Buttons  */
-main section.rigth-section.flex {
-    flex-grow: 1;
+.projects-head {
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
     flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 16px;
-    row-gap: 2rem;
+    margin-bottom: 2rem;
+}
 
+.projects-head .section-head {
+    margin-bottom: 0;
+}
+
+.project-filters {
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--subtitle);
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.filter-btn:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.filter-btn.active {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--on-cyan);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem;
 }
 
 .card {
-    box-shadow:-1px 1px 1px rgba(0, 0, 0, 0.16) , 1px 1px 1px rgba(0, 0, 0, 0.15);
-    border: 1px solid rgba(93, 188, 252, 0.3);
-    border-radius: 5px;
-    transition: 0.3s;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05));
-}
-.light .card , .light .card:hover {
-    border:none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
 }
 
 .card:hover {
-    border: 1px solid var(--blue);
-    background-color: rgba(248, 248, 248, 0.3);
-    rotate: 5deg;
-    scale: 1.01;
-    cursor: pointer;
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
 }
 
-.card img {
-    border-radius: 5px;
+.card-banner {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(320px 140px at 20% 0%, rgba(34, 195, 238, 0.35), transparent 65%),
+        linear-gradient(135deg, var(--surface-2), var(--secondary));
+    border-bottom: 1px solid var(--border);
+}
+
+.card-banner-mark {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cyan);
+    opacity: 0.9;
 }
 
 .card .box {
-    padding: 1rem 0.4rem;
+    padding: 1.3rem 1.35rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .card .box .title {
     color: var(--title);
-    text-transform: capitalize;
-    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
 }
 
 .card .box .sub-title {
     color: var(--subtitle);
+    font-size: 0.95rem;
+    line-height: 1.65rem;
+    margin: 0.7rem 0 1.1rem;
+}
+
+.card-stack {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.card-stack .chip {
+    background: var(--surface-2);
     font-size: 0.8rem;
-    margin-top: 0.7rem;
-    margin-bottom: 1.1rem;
-}
-
-.card .box .icons {
-    justify-content: space-between;
-}
-
-.card .icon-github,
-.card .icon-link {
-    font-size: 1.2rem;
-    color: var(--subtitle);
-}
-
-.card .icon-github:hover,
-.card .icon-link:hover {
-    font-size: 1.25rem;
-    color: var(--icon-hover);
-    cursor: pointer;
+    padding: 0.32rem 0.7rem;
 }
 
 .card a.link {
-    font-size: 0.9rem;
-    color: var(--blue);
-    margin-right: 12px;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-top: 1.15rem;
+}
+
+.card a.link:hover {
+    gap: 0.7rem;
 }
 
 @media (max-width: 600px) {
-
-    main.flex {
-        flex-direction: column;
-        gap: 2.64rem;
-        align-items: center;
+    .projects-grid {
+        grid-template-columns: 1fr;
     }
 
-    main section.left-section.flex {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
+    .filter-btn {
+        padding: 0.55rem 0.95rem;
+        font-size: 0.86rem;
     }
-
-    main section.left-section.flex button {
-        width: 7rem;
-        padding: 0.8rem 0;
-        font-size: 0.9rem;
-    }
-
 }

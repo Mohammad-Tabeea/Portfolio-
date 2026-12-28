@@ -1,0 +1,35 @@
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.1rem;
+}
+
+.skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.3rem 1.4rem;
+    transition: 0.25s;
+}
+
+.skill-group:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+}
+
+.skill-group h3 {
+    color: var(--title);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.skill-group ul {
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.skill-group .chip {
+    background: var(--surface-2);
+    color: var(--title);
+}

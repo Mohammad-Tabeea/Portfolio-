@@ -1,124 +1,137 @@
-section.contact-us .icon-envelope {
-    columns: var(--subtitle);
-    margin-right: 1rem;
-    font-size: 1.8rem;
-}
-
-section.contact-us .title {
-    font-size: 2.1rem;
-    color: var(--title);
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2.5rem;
+    align-items: start;
 }
 
 section.contact-us .sub-title {
     color: var(--subtitle);
-    margin-bottom: 2rem;
-    line-height: 1.65rem;
+    line-height: 1.75rem;
+    font-size: 1.05rem;
+    margin-bottom: 1.8rem;
+}
+
+.contact-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.contact-facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: var(--title);
+}
+
+.fact-label {
+    color: var(--cyan);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.contact-socials {
+    gap: 1.2rem;
+    font-size: 1.35rem;
+    color: var(--subtitle);
+}
+
+.contact-socials .icon:hover {
+    color: var(--cyan);
+}
+
+.contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+}
+
+.contact-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
 }
 
 section.contact-us label {
     color: var(--subtitle);
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
 section.contact-us #email,
 section.contact-us #message {
-    all: unset;
-    background-color: rgba(63, 63, 70, 0.15);
-    border: 1px solid rgb(63, 63, 70);
-    width: 19rem;
-    padding: 0.5rem 1rem;
-    margin-left: 1rem;
-    border-radius: 5px;
-    transition: 0.3s;
-    font-size: 1.1rem;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    transition: 0.25s;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--title);
 }
 
-.light section.contact-us #email,
-.light section.contact-us #message {
-    background-color: rgba(255, 255, 255, 0.162);
-    border: 1px solid rgba(128, 128, 128, 0.451);
-    box-shadow: 1px 1px 1px rgba(73, 73, 75, 0.105);
-    color: #232324;
+section.contact-us #email::placeholder,
+section.contact-us #message::placeholder {
+    color: var(--subtitle);
+    opacity: 0.75;
 }
 
 section.contact-us #email:focus,
 section.contact-us #message:focus,
 section.contact-us #email:hover,
 section.contact-us #message:hover {
-    border: 1px solid rgb(45, 212, 191);
-
+    border-color: var(--cyan);
+    outline: none;
 }
-
-.light section.contact-us #email:focus,
-.light section.contact-us #message:focus,
-.light section.contact-us #email:hover,
-.light section.contact-us #message:hover {
-    border: 1px solid rgb(78, 78, 80);
-
-}
-
-
 
 section.contact-us #message {
     min-height: 9rem;
-    min-width: 11rem;
     resize: vertical;
 }
 
 section.contact-us .submit {
-    background-color: rgba(36, 37, 46, 1);
-    padding: 0.75rem 2rem;
-    text-align: center;
-    font-size: 1.05rem;
-    text-transform: capitalize;
-    border-radius: 5px;
-    transition: 0.3s;
-    margin-top: 1.8rem;
-    border: 1px solid rgb(63, 63, 70);
+    align-self: flex-start;
 }
 
-section.contact-us .submit:hover {
-    scale: 0.97;
-
+section.contact-us .submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }
 
-@media (max-width: 1100px) {
-    section.contact-us .contact-animation {
-        display: none;
-    }
+.form-success {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--title);
 }
 
-@media (max-width: 600px) {
-    .animation {
-        display: none;
+.success-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.16);
+    color: #22c55e;
+    font-weight: 900;
+}
 
+@media (max-width: 860px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
     }
-
-    section.contact-us form {
-        display: flex;
-        flex-direction: column;
-        width: 90%;
-
-    }
-
-    section.contact-us form div.flex {
-        flex-direction: column;
-        align-items: start;
-    }
-
-    section.contact-us #email,
-    section.contact-us #message {
-        width: 100%;
-        margin-left: 0;
-        padding: 0.7rem 0;
-        margin-top: 1rem;
-
-
-    }
-
 
     section.contact-us .submit {
-        width: 30%;
-        align-self: center;
+        width: 100%;
     }
-
 }

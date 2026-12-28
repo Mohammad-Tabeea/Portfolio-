@@ -1,97 +1,191 @@
-/* =============
-table of contents
-==============================
-1. left section
-2. right section  ==> animation
-3. Modal -- pop up
-4.Responsive Design (media Query)
-*/
-
-/* ===============
-1. left section
-================ */
 section.hero {
-    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 3.5rem 0 1rem;
 }
 
-section.hero .parent-avatar.flex {
-    align-items: end;
-    gap: 0.6rem;
-    min-height: 90px;
+.availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--cyan);
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
-section.hero .left-section {
-    flex-grow: 1;
-}
-
-section.hero .icon-verified {
-    color: var(--blue);
-    font-size: 1.1rem;
-    margin-bottom: 0.3rem;
-}
-
-section.hero .avatar {
-    width: 200px;
+.availability-dot {
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    border: 1px solid darkorange;
-    padding: 1px;
-    box-shadow: 2px 2px 40px gray inset;
-
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
 }
 
 section.hero h1.title {
-    font-size: 2.85rem;
-    line-height: 3.3rem;
-    margin: 24px 0;
+    font-size: clamp(2.4rem, 5.2vw, 3.9rem);
+    line-height: 1.12;
+    font-weight: 900;
+    margin: 1.4rem 0 1.1rem;
     color: var(--title);
 }
 
-section.hero p.sub-title {
+section.hero .title-accent {
+    color: var(--cyan);
+}
 
+section.hero p.sub-title {
     color: var(--subtitle);
-    font-size: 0.9rem;
-    line-height: 1.65rem;
-    margin-bottom: 32px;
+    font-size: 1.08rem;
+    line-height: 1.75rem;
+    max-width: 34rem;
+}
+
+.hero-actions {
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 2rem 0 1.6rem;
+}
+
+.hero-chips {
+    gap: 0.6rem;
+    flex-wrap: wrap;
 }
 
 section.hero .all-icons {
-    font-size: 1.3rem;
-    gap: 1.5rem;
+    font-size: 1.35rem;
+    gap: 1.4rem;
     color: var(--subtitle);
-
-
+    margin-top: 1.8rem;
 }
 
 section.hero .all-icons .icon:hover {
-    font-size: 1.4rem;
-    transition: .3s;
-    cursor: pointer;
-    color: var(--icon-hover);
-
+    color: var(--cyan);
+    transform: translateY(-2px);
 }
 
-/* ===============
-2. right section -->anumation 
-================ */
-.animation {
+/* Portrait + architecture card */
+.hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.portrait-wrap {
+    position: relative;
+    width: min(340px, 78vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 10px;
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 0 14px rgba(34, 195, 238, 0.07), 0 0 70px rgba(34, 195, 238, 0.28);
+    background: radial-gradient(circle at 50% 35%, var(--surface-2), var(--surface));
+    overflow: hidden;
+}
+
+.portrait-wrap .avatar {
     width: 100%;
-    translate: 100px 55px;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 50%;
+    display: block;
 }
 
+.architecture-card {
+    margin-top: -3.2rem;
+    margin-left: 38%;
+    width: min(330px, 88vw);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem 1.1rem 1.15rem;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 2;
+}
 
+.architecture-title {
+    color: var(--subtitle);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin-bottom: 0.85rem;
+}
 
+.architecture-flow,
+.architecture-branch {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
 
+.architecture-branch {
+    justify-content: flex-end;
+    margin-top: 0.65rem;
+    padding-right: 0.2rem;
+}
 
+.architecture-card .node {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--title);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
 
-@media (max-width: 1100px) {
-    .animation {
+.architecture-card .node-accent {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.flow-arrow {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+@media (max-width: 960px) {
+    section.hero {
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+        padding-top: 2.2rem;
+        text-align: center;
+    }
+
+    section.hero p.sub-title {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions,
+    .hero-chips,
+    section.hero .all-icons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .portrait-wrap {
+        width: min(220px, 62vw);
+    }
+
+    .architecture-card {
         display: none;
     }
 }
 
 @media (max-width: 600px) {
-    section.hero h1.title {
-        font-size: 2rem;
-        line-height: 2.5rem;
+    .hero-actions .btn {
+        width: 100%;
     }
 }

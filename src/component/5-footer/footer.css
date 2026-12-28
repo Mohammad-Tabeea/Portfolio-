@@ -1,34 +1,52 @@
-footer.flex {
+footer.site-footer {
     justify-content: space-between;
-    padding-bottom: 1rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.6rem;
 }
 
-footer.flex ul {
-    gap: 1rem;
+.footer-brand {
+    gap: 0.55rem;
+    color: var(--title);
+    font-weight: 900;
+    letter-spacing: 0.06em;
 }
 
-footer.flex ul a {
+.footer-brand img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+footer.site-footer ul {
+    gap: 1.3rem;
+    flex-wrap: wrap;
+}
+
+footer.site-footer ul a {
+    color: var(--subtitle);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+footer.site-footer ul a:hover {
+    color: var(--cyan);
+}
+
+footer.site-footer p {
     color: var(--subtitle);
     font-size: 0.9rem;
 }
 
-footer.flex ul a:hover {
-    color: var(--blue);
-    font-size: 1rem;
-    font-weight: 500;
-}
-
-footer.flex p {
-    color: rgb(113, 113, 122);
-}
-
-
-
 @media (max-width: 800px) {
-    footer.flex {
+    footer.site-footer {
         flex-direction: column;
-        gap: 2rem;
+        align-items: center;
+        text-align: center;
+        gap: 1.2rem;
     }
 
-
+    footer.site-footer ul {
+        justify-content: center;
+    }
 }
